@@ -55,24 +55,25 @@ salt_hash is used to create a unique security hash on every call to your callbak
 Note your callback URL cannot exceed 255 characters.
 
 If your callback URL is not valid, or if there is any other error, you'll get this:
-Response: ERROR 500, TEXT/PLAIN
-  This is the error description 
+   
+    Response: ERROR 500, TEXT/PLAIN
+    This is the error description 
 
     PHP Example (Based on Blockchain's API)
-  $my_address = '{YOUR Influxcoin ADDRESS}';
-  $my_callback_url = 'https://example.com/process_purchase.php?
-    purchase_id=1234567890;
-  $root_url = 'https://api.Influxcoin.xyz/receive.php';
-  $parameters = 'method=create&address=' . $my_address .'&callback='. urlencode($my_callback_url);
-  $response = file_get_contents($root_url . '?' . $parameters);
-  $object = json_decode($response);
-  echo 'Send Payment To : ' . $object->input_address;
-  // Store input_address and salt_hash on the database
+    $my_address = '{YOUR Influxcoin ADDRESS}';
+    $my_callback_url = 'https://example.com/process_purchase.php?
+      purchase_id=1234567890;
+    $root_url = 'https://api.Influxcoin.xyz/receive.php';
+    $parameters = 'method=create&address=' . $my_address .'&callback='. urlencode($my_callback_url);
+    $response = file_get_contents($root_url . '?' . $parameters);
+    $object = json_decode($response);
+    echo 'Send Payment To : ' . $object->input_address;
+    // Store input_address and salt_hash on the database
 
 A complete example can be seen here (file index.php): 
 https://api.influxcoin.xyz/demo.zip 
 
-Implementing the Callback 
+##Implementing the Callback##
 
 When a payment is received, api.Influxcoin.xyz will notify your server. It will do so by calling the callback url you sent. 
 
@@ -94,41 +95,41 @@ If it responds with anything else, the callback will be resent again every 1 min
 
 Once your server has responded with *ok*, it won't receive a callback for the same transaction. 
 
-PHP Example(Based on Blockchain's API)
-  $purchase_id = $_GET['purchase_id']; //purchase_id is past back to the callback URL
-  $transaction_hash = $_GET['transaction_hash'];
-  $input_transaction_hash = $_GET['input_transaction_hash'];
-  $input_address = $_GET['input_address'];
-  $value_in_satoshi = $_GET['value'];
-  $value_in_capt = $value_in_satoshi / 100000000;
-  $confirmations = $_GET['confirmations'];
-  $security_hash = $_GET['security_hash'];
-  //Commented out to test, uncomment when live
-  if ($_GET['test'] == true) {
+    PHP Example(Based on Blockchain's API)
+    $purchase_id = $_GET['purchase_id']; //purchase_id is past back to the callback URL
+    $transaction_hash = $_GET['transaction_hash'];
+    $input_transaction_hash = $_GET['input_transaction_hash'];
+    $input_address = $_GET['input_address'];
+    $value_in_satoshi = $_GET['value'];
+    $value_in_capt = $value_in_satoshi / 100000000;
+    $confirmations = $_GET['confirmations'];
+    $security_hash = $_GET['security_hash'];
+    //Commented out to test, uncomment when live
+    if ($_GET['test'] == true) {
     return;
-  }
-  try {
+    }
+    try {
     //create or open the database
     $database = new SQLiteDatabase('db.sqlite', 0666, $error);
-  } catch(Exception $e) {
+    } catch(Exception $e) {
     die($error);
-  }
-  // Verify the security hash
-  $salt_hash = // Get the salt_hash from DB
-  $my_hash = md5( $salt_hash . "-" . $input_transaction_hash . "-" .
-    $value_in_satoshi . "-" . $confirmations );
-  if( $my_hash != $security_hash ) {
-    die("Security hash is invalid");
-  }
-  //Register the payment
-  if( $confirmations > 1 && $transaction_hash )
-    echo "*ok*"; // This will be the last callback
-    // Verify this transaction_hash hasn't been registered yet
-    // Register into confirmed payments
-  } else {
-    // Insert into pending payments
-    // Don't print *ok* yet
-  }
+     }
+    // Verify the security hash
+    $salt_hash = // Get the salt_hash from DB
+    $my_hash = md5( $salt_hash . "-" . $input_transaction_hash . "-" .
+      $value_in_satoshi . "-" . $confirmations );
+    if( $my_hash != $security_hash ) {
+      die("Security hash is invalid");
+    }
+    //Register the payment
+    if( $confirmations > 1 && $transaction_hash )
+      echo "*ok*"; // This will be the last callback
+      // Verify this transaction_hash hasn't been registered yet
+      // Register into confirmed payments
+     } else {
+      // Insert into pending payments
+      // Don't print *ok* yet
+    }
 
 A complete example can be seen here (file callback.php): 
 https://api.influxcoin.xyz/demo.zip 
