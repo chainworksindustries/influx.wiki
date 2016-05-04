@@ -1,13 +1,14 @@
-#Receive Payments API#
+#How to integrate with the INFX payment system#
 
-The easiest way to receive payments in Influxcoin! You don't even need to install the wallet on your server.
-How does it work?
+The easiest way to receive payments via Influxcoin! There is no need to install the wallet on your server.
+
+##How does it work?##
 
 If you're already receiving Bitcoin payments with Blockchain's API, you already know how to add Influxcoin support.
 
 Through a GET call, you ask for a unique Influxcoin address. Every payment sent there will be automatically forwarded to you, and your server gets an instant notification.
 
-Here's how the process works:
+##Here's how the process works:##
 
 
 1) The user makes an order
@@ -36,8 +37,9 @@ https://api.influxcoin.xyz/receive.php?method=create&address=$receiving_address&
 
 (Important: Your Callback URL may be called immediately to validate it. It should not process anything if the parameters value or input_address are missing) 
 Optionally you may include the parameters amount and currency. amount must be a positive decimal while currency must be INFX, BTC or USD. See below. 
-Response: 200 OK, APPLICATION/JSON
-  {
+    
+    Response: 200 OK, APPLICATION/JSON
+    {
     "fee_percent":0,
     "fee_fixed":0.001,
     "destination":"$receiving_address",
@@ -46,7 +48,7 @@ Response: 200 OK, APPLICATION/JSON
     "salt_hash":"wjA4YTdjMWQyN2YxYWIzfzA2ZmU1NWIx"
     "amount":"249.67148489"
     "satoshis":24967148489
-  } 
+     } 
 amount (string, formatted) and satoshis (integer) are included only if you pass the parameters amount and currency in your request. They convert the currency to INFX and satoshis and are informative only. 
 salt_hash is used to create a unique security hash on every call to your callbak URL (see below). 
 
@@ -56,7 +58,7 @@ If your callback URL is not valid, or if there is any other error, you'll get th
 Response: ERROR 500, TEXT/PLAIN
   This is the error description 
 
-PHP Example (Based on Blockchain's API)
+    PHP Example (Based on Blockchain's API)
   $my_address = '{YOUR Influxcoin ADDRESS}';
   $my_callback_url = 'https://example.com/process_purchase.php?
     purchase_id=1234567890;
