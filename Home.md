@@ -1,0 +1,1 @@
+Welcome to the Influx Wiki! We are working on filling this wiki with how-to's, important links, and road map updates. Come join our [Slack](http://slack.influxcoin.xyz) channel!
