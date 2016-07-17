@@ -24,7 +24,7 @@ You don't need to install the wallet on your server, but you do need and address
 
 There are several options: 
 • The official desktop wallet: http://influxcoin.xyz/get-influx/
-• Web wallet: https://wallet.influxcoin.xyz/
+
 Use Influxcoin's API to get a unique Influxcoin address for your user
 
 Call this method to create a unique address and present it to the user. You should create a new address for every order, or at least every user. However, you could use your same address to receive the forwarded payment.
