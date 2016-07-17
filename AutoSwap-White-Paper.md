@@ -1,1 +1,1 @@
-Coming Soon!
+https://influxcoin.xyz/autoswap-white-paper-v-0-4/
